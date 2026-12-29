@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MatClean Detailing w Rzeszowie — mycie, detailing, polerowanie i zabezpieczenie lakieru.">
+    <meta name="theme-color" content="#111827">
+    <title>MatClean Detailing | Profesjonalna pielęgnacja aut w Rzeszowie</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --background: #f4f6f8;
+            --surface: #ffffff;
+            --surface-soft: #eef1f4;
+            --surface-dark: #111827;
+            --text: #172033;
+            --muted: #687284;
+            --border: #dde2e8;
+            --accent: #b89a67;
+            --accent-dark: #927347;
+            --success: #16876a;
+            --danger: #b94a48;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 82px;
+            padding: 0 5%;
+            background: rgba(17, 24, 39, 0.97);
+            border-bottom: 1px solid rgba(184, 154, 103, 0.55);
+            backdrop-filter: blur(12px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo-container img {
+            display: block;
+            width: auto;
+            height: 100%;
+            max-width: 280px;
+            object-fit: contain;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            color: #f8fafc;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            transition: color 0.25s;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: #d3bc96;
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            min-height: 520px;
+            align-items: center;
+            justify-content: center;
+            padding: 130px 20px 60px;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(17, 24, 39, 0.92), rgba(17, 24, 39, 0.42)),
+                url("https://images.unsplash.com/photo-1607860100833-9b5628bc5a5a?auto=format&fit=crop&q=88&w=1800")
+                center 58% / cover no-repeat;
+        }
+
+        .hero::after {
+            position: absolute;
+            right: -10%;
+            bottom: -110px;
+            width: 55%;
+            height: 220px;
+            background: rgba(184, 154, 103, 0.12);
+            content: "";
+            transform: skewY(-7deg);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 760px;
+            text-align: center;
+        }
+
+        .hero-logo {
+            display: block;
+            width: min(650px, 86vw);
+            max-height: 230px;
+            margin: 0 auto 28px;
+            object-fit: contain;
+        }
+
+        .hero p {
+            color: #f1f5f9;
+            font-size: 1.18rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .hero .action-button {
+            display: inline-flex;
+            min-width: 190px;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            color: white;
+            border: 1px solid var(--accent);
+            border-radius: 7px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s;
+        }
+
+        .hero .call-button {
+            background: var(--accent);
+        }
+
+        .hero .calculator-button {
+            background: rgba(17, 24, 39, 0.75);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        .hero .action-button:hover {
+            border-color: #dac59e;
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 64px 20px 20px;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 34px;
+            padding-bottom: 18px;
+            color: var(--text);
+            font-size: 2.15rem;
+            text-align: center;
+        }
+
+        .section-title::after {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 72px;
+            height: 3px;
+            background: var(--accent);
+            content: "";
+            transform: translateX(-50%);
+        }
+
+        .calculator-card {
+            margin-bottom: 50px;
+            padding: 34px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 18px 50px rgba(27, 39, 58, 0.11);
+        }
+
+        h3 {
+            margin-bottom: 15px;
+            padding-left: 12px;
+            border-left: 4px solid var(--accent);
+            color: var(--text);
+            font-size: 1.18rem;
+        }
+
+        .form-group {
+            margin-bottom: 26px;
+        }
+
+        .service-group {
+            margin-bottom: 16px;
+            padding: 8px 16px;
+            background: #f8f9fb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 58px;
+            padding: 10px 2px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .service-item:last-child {
+            border-bottom: none;
+        }
+
+        .service-item:hover .service-name {
+            color: var(--accent-dark);
+        }
+
+        .service-info {
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 13px;
+            accent-color: var(--accent-dark);
+            cursor: pointer;
+        }
+
+        .service-name {
+            transition: color 0.2s;
+            font-size: 0.98rem;
+        }
+
+        .service-price {
+            color: var(--success);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .service-note {
+            margin: 10px 0 7px 5px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .size-selector {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .size-btn {
+            min-height: 70px;
+            padding: 10px;
+            color: var(--text);
+            background: var(--surface-soft);
+            border: 2px solid transparent;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .size-btn:hover {
+            background: #e5e9ed;
+            border-color: #cbd2da;
+        }
+
+        .size-btn.active {
+            color: white;
+            background: var(--surface-dark);
+            border-color: var(--accent);
+            box-shadow: 0 8px 18px rgba(17, 24, 39, 0.16);
+        }
+
+        .choice-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 4px 0 20px;
+        }
+
+        .clear-choice,
+        .reset-button {
+            padding: 8px 12px;
+            color: var(--muted);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .clear-choice:hover,
+        .reset-button:hover {
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .reset-button {
+            margin: -10px 0 22px auto;
+            display: block;
+        }
+
+        :focus-visible {
+            outline: 3px solid rgba(184, 154, 103, 0.55);
+            outline-offset: 3px;
+        }
+
+        .selection-summary {
+            margin: 22px 0;
+            padding: 18px;
+            background: #f8f9fb;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .summary-empty {
+            color: var(--muted);
+        }
+
+        .summary-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .summary-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            color: #394150;
+            background: #e9edf1;
+            border: 1px solid #dde2e8;
+            border-radius: 20px;
+            font-size: 0.84rem;
+        }
+
+        .summary-remove {
+            width: 22px;
+            height: 22px;
+            padding: 0;
+            color: #7a8290;
+            background: white;
+            border: 1px solid #ccd3dc;
+            border-radius: 50%;
+            line-height: 18px;
+            cursor: pointer;
+        }
+
+        .summary-remove:hover {
+            color: white;
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .result-box {
+            margin-top: 28px;
+            padding: 26px;
+            color: white;
+            background: var(--surface-dark);
+            border: 1px solid rgba(184, 154, 103, 0.65);
+            border-radius: 11px;
+            text-align: center;
+        }
+
+        .total-price {
+            margin: 7px 0;
+            color: #d8bf94;
+            font-size: 2.75rem;
+            font-weight: 800;
+        }
+
+        .price-note {
+            color: #bac2ce;
+            font-size: 0.8rem;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .btn-whatsapp,
+        .copy-button {
+            display: flex;
+            min-height: 54px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 14px;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn-whatsapp {
+            background: var(--success);
+        }
+
+        .copy-button {
+            background: var(--surface-dark);
+        }
+
+        .btn-whatsapp:hover,
+        .copy-button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 10px 28px rgba(27, 39, 58, 0.07);
+            text-align: center;
+        }
+
+        .divider {
+            margin: 15px 0;
+            border: 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .stars {
+            margin-bottom: 10px;
+            color: #c49a56;
+            font-size: 1.35rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 13px;
+            font-size: 1.02rem;
+        }
+
+        .contact-item i {
+            width: 25px;
+            margin-right: 10px;
+            color: var(--accent-dark);
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-dark);
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 36px 20px;
+            color: #aab2bf;
+            background: var(--surface-dark);
+            font-size: 0.88rem;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                height: 70px;
+            }
+
+            .logo-container {
+                height: 48px;
+            }
+
+            .logo-container img {
+                max-width: 190px;
+            }
+
+            nav {
+                gap: 10px;
+            }
+
+            nav a {
+                font-size: 0.72rem;
+            }
+
+            .hero {
+                min-height: 430px;
+                padding-top: 110px;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .container {
+                padding: 44px 14px 20px;
+            }
+
+            .calculator-card {
+                padding: 20px 14px;
+            }
+
+            .size-selector {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .service-item {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 12px 2px;
+            }
+
+            .service-price {
+                margin-top: 4px;
+                margin-left: 33px;
+            }
+
+            .total-price {
+                font-size: 2.25rem;
+            }
+
+            .action-buttons,
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 420px) {
+            nav a:first-child {
+                display: none;
+            }
+
+            .logo-container img {
+                max-width: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a class="logo-container" href="#" aria-label="MatClean Detailing — strona główna">
+            <img src="./logo.png.png" alt="MatClean Detailing">
+        </a>
+
+        <nav aria-label="Nawigacja główna">
+            <a href="#kalkulator">Kalkulator</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <img class="hero-logo" src="./logo.png.png" alt="MatClean Detailing">
+                <p>Precyzyjna pielęgnacja i profesjonalny detailing</p>
+
+                <div class="hero-actions">
+                    <a href="#kalkulator" class="action-button calculator-button">
+                        <i class="fas fa-calculator" aria-hidden="true"></i>
+                        Wycena online
+                    </a>
+                    <a href="tel:+48500280935" class="action-button call-button">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        Zadzwoń teraz
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <h2 id="kalkulator" class="section-title">Kalkulator wyceny</h2>
+
+            <section class="calculator-card" aria-label="Kalkulator wyceny usług">
+                <button type="button" class="reset-button" onclick="resetCalculator()">
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i>
+                    Wyczyść wszystko
+                </button>
+
+                <div class="form-group">
+                    <h3>1. Wielkość pojazdu</h3>
+
+                    <div class="size-selector" aria-label="Wybierz wielkość pojazdu">
+                        <button type="button" class="size-btn active" data-label="Małe" aria-pressed="true" onclick="setSize(1.0, this)">
+                            Małe<br><small>x1.0</small>
+                        </button>
+                        <button type="button" class="size-btn" data-label="Średnie" aria-pressed="false" onclick="setSize(1.1, this)">
+                            Średnie<br><small>x1.1</small>
+                        </button>
+                        <button type="button" class="size-btn" data-label="Duże" aria-pressed="false" onclick="setSize(1.2, this)">
+                            Duże<br><small>x1.2</small>
+                        </button>
+                        <button type="button" class="size-btn" data-label="SUV/Van" aria-pressed="false" onclick="setSize(1.4, this)">
+                            SUV/Van<br><small>x1.4</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>2. Wybierz usługi</h3>
+
+                    <div class="service-group">
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="checkbox" class="service-checkbox washing-checkbox" data-price="119" onchange="calculateTotal()">
+                                <span class="service-name">Mycie samochodu</span>
+                            </span>
+                            <span class="service-price">od 119 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="checkbox" class="service-checkbox" data-price="249" onchange="calculateTotal()">
+                                <span class="service-name">Czyszczenie wnętrza</span>
+                            </span>
+                            <span class="service-price">od 249 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="checkbox" class="service-checkbox" data-price="300" onchange="calculateTotal()">
+                                <span class="service-name">Pranie tapicerki</span>
+                            </span>
+                            <span class="service-price">od 300 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="checkbox" class="service-checkbox" data-price="300" data-fixed="true" onchange="calculateTotal()">
+                                <span class="service-name">Zabezpieczenie tapicerki skórzanej</span>
+                            </span>
+                            <span class="service-price">300 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="checkbox" class="service-checkbox" data-price="500" data-fixed="true" onchange="calculateTotal()">
+                                <span class="service-name">Impregnacja dachu cabrio</span>
+                            </span>
+                            <span class="service-price">500 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="checkbox" class="service-checkbox" data-price="70" onchange="calculateTotal()">
+                                <span class="service-name">Ozonowanie</span>
+                            </span>
+                            <span class="service-price">od 70 zł</span>
+                        </label>
+                    </div>
+
+                    <p class="service-note">* Wybierz jeden rodzaj polerowania:</p>
+                    <div class="service-group">
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="polerowanie" class="service-checkbox" data-price="700" onchange="calculateTotal()">
+                                <span class="service-name">Polerowanie (1-etapowe)</span>
+                            </span>
+                            <span class="service-price">od 700 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="polerowanie" class="service-checkbox" data-price="1200" onchange="calculateTotal()">
+                                <span class="service-name">Polerowanie (2-etapowe)</span>
+                            </span>
+                            <span class="service-price">od 1200 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="polerowanie" class="service-checkbox" data-price="2000" onchange="calculateTotal()">
+                                <span class="service-name">Polerowanie wieloetapowe</span>
+                            </span>
+                            <span class="service-price">od 2000 zł</span>
+                        </label>
+                    </div>
+
+                    <button type="button" class="clear-choice" onclick="clearRadioSelection('polerowanie')">
+                        Nie wybieram polerowania
+                    </button>
+                </div>
+
+                <div class="form-group">
+                    <h3>3. Zabezpieczenie lakieru</h3>
+
+                    <div class="service-group">
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="ceramic" class="service-checkbox" data-price="600" onchange="calculateTotal()">
+                                <span class="service-name">Powłoka ceramiczna roczna</span>
+                            </span>
+                            <span class="service-price">od 600 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="ceramic" class="service-checkbox" data-price="1200" onchange="calculateTotal()">
+                                <span class="service-name">Powłoka ceramiczna 3-letnia</span>
+                            </span>
+                            <span class="service-price">od 1200 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="ceramic" class="service-checkbox" data-price="2000" onchange="calculateTotal()">
+                                <span class="service-name">Powłoka ceramiczna 5-letnia</span>
+                            </span>
+                            <span class="service-price">od 2000 zł</span>
+                        </label>
+
+                        <label class="service-item">
+                            <span class="service-info">
+                                <input type="radio" name="ceramic" class="service-checkbox" data-price="350" onchange="handleHardWaxChange(this)">
+                                <span class="service-name">Wosk twardy</span>
+                            </span>
+                            <span class="service-price">od 350 zł</span>
+                        </label>
+                    </div>
+
+                    <button type="button" class="clear-choice" onclick="clearRadioSelection('ceramic')">
+                        Nie wybieram powłoki lub wosku
+                    </button>
+                </div>
+
+                <div class="selection-summary" aria-labelledby="summary-title">
+                    <h3 id="summary-title">Podsumowanie wyboru</h3>
+                    <div id="summary-list" class="summary-list" aria-live="polite"></div>
+                </div>
+
+                <div class="result-box">
+                    <p>Szacunkowy koszt usług</p>
+                    <div class="total-price" id="total-display" aria-live="polite" aria-atomic="true">0 zł</div>
+                    <p class="price-note">* Cena zależy od stanu auta i wielkości pojazdu.</p>
+                </div>
+
+                <div class="action-buttons">
+                    <a id="whatsapp-link" href="https://wa.me/48500280935" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        Umów wizytę na WhatsApp
+                    </a>
+
+                    <button type="button" class="copy-button" onclick="copyEstimate()">
+                        <i class="fas fa-copy" aria-hidden="true"></i>
+                        <span id="copy-button-text">Kopiuj wycenę</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="info-grid" aria-label="Informacje o firmie">
+                <div class="info-card" id="kontakt">
+                    <h3><i class="fas fa-location-dot" aria-hidden="true"></i> Lokalizacja</h3>
+                    <p>Klementyny Hoffmanowej 19</p>
+                    <p>35-016 Rzeszów</p>
+
+                    <hr class="divider">
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <a href="tel:+48500280935">500 280 935</a>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <span>Pon. – sob.: 08:00–20:00</span>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3><i class="fab fa-google" aria-hidden="true"></i> Opinie</h3>
+                    <div class="stars" aria-label="5 gwiazdek na 5">
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                        <i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p><strong>5,0/5</strong> na podstawie 23 opinii</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="current-year"></span> MatClean Detailing. Profesjonalna pielęgnacja aut w Rzeszowie.</p>
+    </footer>
+
+    <script>
+        let sizeMultiplier = 1.0;
+        let estimateMessage = "";
+
+        function setSize(multiplier, element) {
+            sizeMultiplier = multiplier;
+
+            document.querySelectorAll(".size-btn").forEach(button => {
+                const isSelected = button === element;
+                button.classList.toggle("active", isSelected);
+                button.setAttribute("aria-pressed", String(isSelected));
+            });
+
+            calculateTotal();
+        }
+
+        function clearRadioSelection(groupName) {
+            document.querySelectorAll(`input[name="${groupName}"]`).forEach(radio => {
+                radio.checked = false;
+            });
+
+            calculateTotal();
+        }
+
+        function handleHardWaxChange(waxOption) {
+            if (waxOption.checked) {
+                document.querySelector(".washing-checkbox").checked = true;
+            }
+
+            calculateTotal();
+        }
+
+        function removeSelectedService(selectedIndex) {
+            const selectedOptions = [...document.querySelectorAll(".service-checkbox:checked")];
+            const option = selectedOptions[selectedIndex];
+
+            if (option) {
+                option.checked = false;
+                calculateTotal();
+            }
+        }
+
+        function resetCalculator() {
+            document.querySelectorAll(".service-checkbox").forEach(input => {
+                input.checked = false;
+            });
+
+            const smallButton = document.querySelector('.size-btn[data-label="Małe"]');
+            setSize(1.0, smallButton);
+        }
+
+        function calculateTotal() {
+            const selectedOptions = [...document.querySelectorAll(".service-checkbox:checked")];
+
+            const total = selectedOptions.reduce((sum, option) => {
+                const basePrice = Number(option.dataset.price);
+                const fixedPrice = option.dataset.fixed === "true";
+
+                return sum + (fixedPrice ? basePrice : basePrice * sizeMultiplier);
+            }, 0);
+
+            const formattedTotal = `${Math.round(total).toLocaleString("pl-PL")} zł`;
+            document.getElementById("total-display").textContent = formattedTotal;
+
+            const selectedServices = selectedOptions.map(option =>
+                option.closest(".service-item").querySelector(".service-name").textContent.trim()
+            );
+
+            const selectedSize = document.querySelector(".size-btn.active").dataset.label;
+            const summaryList = document.getElementById("summary-list");
+
+            if (selectedServices.length === 0) {
+                summaryList.innerHTML = '<p class="summary-empty">Nie wybrano żadnych usług.</p>';
+            } else {
+                summaryList.innerHTML = selectedOptions.map((option, index) => {
+                    const name = selectedServices[index]
+                        .replaceAll("&", "&amp;")
+                        .replaceAll("<", "&lt;")
+                        .replaceAll(">", "&gt;");
+
+                    return `
+                        <span class="summary-item">
+                            ${name}
+                            <button type="button"
+                                    class="summary-remove"
+                                    aria-label="Usuń: ${name}"
+                                    onclick="removeSelectedService(${index})">×</button>
+                        </span>
+                    `;
+                }).join("");
+            }
+
+            const servicesText = selectedServices.length
+                ? selectedServices.join(", ")
+                : "Nie wybrano usług";
+
+            estimateMessage =
+                `Dzień dobry! Proszę o wycenę. ` +
+                `Wielkość auta: ${selectedSize}. ` +
+                `Usługi: ${servicesText}. ` +
+                `Szacunkowy koszt: ${formattedTotal}.`;
+
+            document.getElementById("whatsapp-link").href =
+                `https://wa.me/48500280935?text=${encodeURIComponent(estimateMessage)}`;
+        }
+
+        async function copyEstimate() {
+            if (!estimateMessage) {
+                calculateTotal();
+            }
+
+            const buttonText = document.getElementById("copy-button-text");
+
+            try {
+                await navigator.clipboard.writeText(estimateMessage);
+                buttonText.textContent = "Skopiowano!";
+            } catch {
+                buttonText.textContent = "Nie udało się skopiować";
+            }
+
+            window.setTimeout(() => {
+                buttonText.textContent = "Kopiuj wycenę";
+            }, 1800);
+        }
+
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+        calculateTotal();
+    </script>
+</body>
+</html>
